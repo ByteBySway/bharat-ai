@@ -1,7 +1,13 @@
 {
   "name": "bharat-ai",
   "version": "1.0.0",
-  "description": "BharatAI - Full Stack Rural Empowerment Platform",
+  "description": "BharatAI — Rural Intelligence & Civic Governance Platform by ByteBySway",
+  "author": "ByteBySway",
+  "homepage": "https://github.com/ByteBySway/bharat-ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ByteBySway/bharat-ai.git"
+  },
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

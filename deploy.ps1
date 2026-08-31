@@ -31,17 +31,27 @@ if (-not $token) {
 $baseDir = "C:\Users\HP\.gemini\antigravity\scratch\bharatai"
 
 # Files to deploy
-$fileList = @("index.html", "server.js", "package.json", "vercel.json", "manifest.json", "sw.js", "api/ai.js", "api/data/[collection].js")
+$fileList = @("index.html", "server.js", "package.json", "vercel.json", "manifest.json", "sw.js", "logo.jpg", "banner.jpg", "README.md", "api/ai.js", "api/data/[collection].js")
 $filesArray = @()
 
 foreach ($fileName in $fileList) {
     $filePath = Join-Path $baseDir $fileName
     if (Test-Path -LiteralPath $filePath) {
         Write-Host "Reading $fileName..." -ForegroundColor Cyan
-        $content = [System.IO.File]::ReadAllText($filePath, [System.Text.Encoding]::UTF8)
-        $fileObj = @{
-            file = $fileName
-            data = $content
+        if ($fileName.EndsWith(".jpg") -or $fileName.EndsWith(".png")) {
+            $bytes = [System.IO.File]::ReadAllBytes($filePath)
+            $base64 = [System.Convert]::ToBase64String($bytes)
+            $fileObj = @{
+                file = $fileName
+                data = $base64
+                encoding = "base64"
+            }
+        } else {
+            $content = [System.IO.File]::ReadAllText($filePath, [System.Text.Encoding]::UTF8)
+            $fileObj = @{
+                file = $fileName
+                data = $content
+            }
         }
         $filesArray += $fileObj
     } else {

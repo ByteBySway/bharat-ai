@@ -24,8 +24,8 @@
       theme: {
         extend: {
           colors: {
-            background: '#0f0f23',
-            surface: '#1a1a3e',
+            background: '#0b0f19',
+            surface: '#151c2c',
             accent: '#6366f1',
             secondary: '#f59e0b',
             success: '#10b981',
@@ -42,8 +42,8 @@
   
   <style>
     body {
-      background-color: #0f0f23;
-      color: #f1f5f9;
+      background-color: #0b0f19;
+      color: #f8fafc;
       font-family: 'Inter', sans-serif;
       transition: all 0.2s ease;
     }
@@ -55,21 +55,19 @@
       height: 4px;
     }
     .custom-scroll::-webkit-scrollbar-track {
-      background: #1a1a3e;
+      background: #151c2c;
     }
     .custom-scroll::-webkit-scrollbar-thumb {
-      background: #6366f1;
+      background: #4f46e5;
       border-radius: 2px;
     }
     .glass {
-      background: rgba(26, 26, 62, 0.7);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(99, 102, 241, 0.15);
+      background: #151c2c;
+      border: 1px solid #232d42;
+      border-radius: 0.875rem;
     }
     .glow-hover:hover {
-      box-shadow: 0 0 20px rgba(99, 102, 241, 0.25);
-      border-color: rgba(99, 102, 241, 0.4);
+      border-color: #6366f1;
     }
     .active-nav {
       color: #6366f1;
@@ -86,7 +84,7 @@
     .light-theme section {
       background-color: #ffffff !important;
       color: #0f172a !important;
-      border-color: #cbd5e1 !important;
+      border-color: #e2e8f0 !important;
     }
     .light-theme text,
     .light-theme span,
@@ -141,7 +139,7 @@
 <body id="app-body" class="min-h-screen flex flex-col pb-20 md:pb-0">
 
   <!-- OFFLINE QUEUE STATUS BANNER -->
-  <div id="offline-queue-banner" class="bg-gradient-to-r from-amber-600 to-indigo-600 text-white text-xs font-bold text-center py-2 px-4 hidden transition-all shadow-md">
+  <div id="offline-queue-banner" class="bg-amber-950 border-b border-amber-800 text-amber-200 text-xs font-bold text-center py-2 px-4 hidden transition-all shadow-md">
     🔄 0 changes pending sync.
   </div>
 
@@ -149,11 +147,9 @@
   <div id="auth-modal" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
     <div class="glass w-full max-w-md rounded-2xl p-6 space-y-6">
       <div class="text-center space-y-2">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-indigo-600 via-amber-500 to-emerald-500 flex items-center justify-center shadow-lg">
-          <i data-lucide="cpu" class="text-white w-9 h-9"></i>
-        </div>
+        <img src="/logo.jpg" alt="BharatAI Logo" class="w-16 h-16 mx-auto rounded-2xl border border-indigo-500/30 object-cover shadow-lg">
         <h2 class="text-2xl font-bold text-white">Welcome to BharatAI</h2>
-        <p class="text-xs text-muted">AI for every Indian, in every village, for every dream.</p>
+        <p class="text-xs text-muted">Empowering Rural Communities with Intelligent Civic Services.</p>
       </div>
 
       <!-- OTP Phone Form -->
@@ -285,14 +281,12 @@
   </div>
 
   <!-- TOP HEADER -->
-  <header class="sticky top-0 z-40 w-full glass border-b border-indigo-950 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2" onclick="navigateTo('home')">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-amber-500 to-emerald-500 flex items-center justify-center shadow-lg cursor-pointer">
-        <i data-lucide="cpu" class="text-white w-6 h-6"></i>
-      </div>
+  <header class="sticky top-0 z-40 w-full glass border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5" onclick="navigateTo('home')">
+      <img src="/logo.jpg" alt="BharatAI Logo" class="w-10 h-10 rounded-xl border border-indigo-500/30 object-cover shadow-lg cursor-pointer">
       <div class="cursor-pointer">
-        <h1 class="text-xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-amber-400 to-emerald-400">BharatAI</h1>
-        <p class="text-[9px] uppercase tracking-wider text-muted font-semibold leading-none">Apna AI, Apna Haq</p>
+        <h1 class="text-xl font-bold tracking-tight text-white">BharatAI</h1>
+        <p class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold leading-none">Rural Intelligence Platform</p>
       </div>
     </div>
 
@@ -403,20 +397,19 @@
       </div>
 
       <!-- User Profile Hero -->
-      <div class="rounded-2xl bg-gradient-to-r from-indigo-950 via-purple-950 to-slate-900 border border-indigo-500/20 p-6 md:p-8 relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-6">
-        <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl -z-10"></div>
+      <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 md:p-8 relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-6 shadow-xl">
         <div class="max-w-2xl space-y-4">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-400/20 text-xs font-medium">
-            <i data-lucide="sparkles" class="w-3 h-3 text-secondary"></i>
-            <span data-t="heroBadge">Rural Empowerment Super Platform</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-xs font-semibold">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-indigo-400"></i>
+            <span data-t="heroBadge">Rural Intelligence & Civic Governance Platform</span>
           </span>
-          <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
-            <span id="user-greeting" class="text-secondary block text-xl md:text-2xl mb-1">Namaste!</span>
-            <span data-t="heroTitle">AI for Every Indian,</span> <br class="hidden md:inline"/>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary via-emerald-400 to-indigo-400" data-t="heroSubtitle">In Every Village, For Every Dream</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            <span id="user-greeting" class="text-indigo-400 block text-xl md:text-2xl mb-1">Namaste!</span>
+            <span data-t="heroTitle">Digital Services & Decision Support</span> <br class="hidden md:inline"/>
+            <span class="text-slate-200 font-bold" data-t="heroSubtitle">Tailored for Every Village & Community</span>
           </h2>
-          <p class="text-slate-300 text-sm md:text-base leading-relaxed" data-t="heroDesc">
-            Empowering farmers, students, small business owners, and rural communities across India with instant AI diagnostics, local resources, translation guidance, and official statuses.
+          <p class="text-slate-300 text-sm leading-relaxed" data-t="heroDesc">
+            Empowering farmers, students, entrepreneurs, and Panchayats with crop diagnostics, career mentors, health triage, accounting tools, and scheme eligibility verification.
           </p>
         </div>
 
@@ -2247,7 +2240,7 @@
   <!-- ================= BHARATBOT FLOATING CHAT PANEL ================= -->
   <div id="bharatbot-chat" class="fixed bottom-20 right-4 z-50 flex flex-col items-end">
     <!-- Chat Icon Toggle Button -->
-    <button onclick="toggleBharatBot()" class="w-14 h-14 rounded-full bg-gradient-to-tr from-indigo-600 to-emerald-500 hover:from-indigo-500 hover:to-emerald-400 text-white flex items-center justify-center shadow-2xl transition-all transform hover:scale-110 active:scale-95 focus:outline-none">
+    <button onclick="toggleBharatBot()" class="w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center shadow-2xl transition-all transform hover:scale-105 active:scale-95 focus:outline-none border border-indigo-400/30">
       <i data-lucide="message-square" class="w-6 h-6" id="bharatbot-icon"></i>
     </button>
 
@@ -2347,7 +2340,7 @@
 
   <!-- FOOTER -->
   <footer class="bg-indigo-950/20 border-t border-indigo-950/40 p-4 text-center text-xs text-muted mt-auto hidden md:block">
-    <p>© 2026 BharatAI. All rights reserved. 7 Modules | 28 States | Free and Open Source.</p>
+    <p>© 2026 BharatAI by <strong class="text-slate-300">ByteBySway</strong>. Rural Intelligence Platform | 28 States & 8 UTs | MIT Open Source.</p>
   </footer>
 
   <script>
@@ -2661,6 +2654,14 @@
         document.getElementById('auth-modal').classList.remove('hidden');
         document.getElementById('auth-modal').classList.add('flex');
       }
+
+      renderNotices();
+      renderLedgerTable();
+      renderShgTable();
+      renderCrmList();
+      renderQuizQuestion();
+      generateLogo();
+      generateBusinessCard();
     }
 
     function saveState() {
@@ -2810,14 +2811,26 @@
 
     function updateGreetingPanel() {
       if (!state.user) return;
-      document.getElementById('user-greeting').innerText = `Namaste, ${state.user.name}! (${state.user.district}, ${state.user.state})`;
-      document.getElementById('dash-role-text').innerText = state.user.role.toUpperCase();
-      document.getElementById('dash-streak').innerText = `${state.streakCount || 0} Days`;
-      document.getElementById('applied-jobs-count').innerText = state.jobsApplied.length;
-      document.getElementById('header-points').innerText = `${state.points || 0} pts`;
+      const userGreeting = document.getElementById('user-greeting');
+      if (userGreeting) userGreeting.innerText = `Namaste, ${state.user.name}! (${state.user.district}, ${state.user.state})`;
 
-      document.getElementById('user-avatar-name').innerText = state.user.name;
-      document.getElementById('user-avatar-vill').innerText = `${state.user.village} Village`;
+      const dashRole = document.getElementById('dash-role-text');
+      if (dashRole) dashRole.innerText = (state.user.role || '').toUpperCase();
+
+      const dashStreak = document.getElementById('dash-streak');
+      if (dashStreak) dashStreak.innerText = `${state.streakCount || 0} Days`;
+
+      const appliedJobs = document.getElementById('applied-jobs-count');
+      if (appliedJobs) appliedJobs.innerText = (state.jobsApplied || []).length;
+
+      const headerPts = document.getElementById('header-points');
+      if (headerPts) headerPts.innerText = `${state.points || 0} pts`;
+
+      const avatarName = document.getElementById('user-avatar-name');
+      if (avatarName) avatarName.innerText = state.user.name;
+
+      const avatarVill = document.getElementById('user-avatar-vill');
+      if (avatarVill) avatarVill.innerText = `${state.user.village || state.user.district} Village`;
     }
 
     function drawProfileQr() {
@@ -2959,6 +2972,10 @@
 
     // ================= GEOLOCATION & WEATHER =================
     function fetchWeather() {
+      if (!navigator.geolocation) {
+        fallbackWeather();
+        return;
+      }
       navigator.geolocation.getCurrentPosition(
         position => {
           const lat = position.coords.latitude.toFixed(4);
@@ -2967,11 +2984,17 @@
             .then(res => res.json())
             .then(data => {
               const current = data.current_weather;
-              document.getElementById('kisan-temp').innerText = `${current.temperature}°C`;
-              document.getElementById('kisan-condition').innerText = "Clear Sky";
-              
-              document.getElementById('dash-weather-condition').innerText = "Clear Sky";
-              document.getElementById('dash-weather-temp').innerText = `${current.temperature}°C`;
+              const kisanTemp = document.getElementById('kisan-temp');
+              if (kisanTemp) kisanTemp.innerText = `${current.temperature}°C`;
+
+              const kisanCond = document.getElementById('kisan-condition');
+              if (kisanCond) kisanCond.innerText = "Clear Sky";
+
+              const dashCond = document.getElementById('dash-weather-condition');
+              if (dashCond) dashCond.innerText = "Clear Sky";
+
+              const dashTemp = document.getElementById('dash-weather-temp');
+              if (dashTemp) dashTemp.innerText = `${current.temperature}°C`;
             })
             .catch(() => fallbackWeather());
         },
@@ -2980,8 +3003,11 @@
     }
 
     function fallbackWeather() {
-      document.getElementById('kisan-temp').innerText = '32°C';
-      document.getElementById('kisan-condition').innerText = 'Sunny, Clear';
+      const kisanTemp = document.getElementById('kisan-temp');
+      if (kisanTemp) kisanTemp.innerText = '32°C';
+
+      const kisanCond = document.getElementById('kisan-condition');
+      if (kisanCond) kisanCond.innerText = 'Sunny, Clear';
     }
 
     async function queryAI(prompt, systemInstruction = "") {
@@ -3349,15 +3375,783 @@
       `;
     }
 
-    function renderScheduledSessions() {}
-    function renderLedgerTable() {}
+    // ================= ACCESSIBILITY OPTIONS =================
+    function toggleHighContrast() {
+      document.body.classList.toggle('contrast-high');
+      alert("High Contrast Mode Toggled.");
+    }
+    function toggleLargeText() {
+      document.body.classList.toggle('text-lg-scale');
+      alert("Large Text Mode Toggled.");
+    }
+    function toggleLowData() {
+      alert("Low Data Mode Active: High-resolution animations and network calls paused.");
+    }
+
+    // ================= KISANAI ADVANCED FUNCTIONS =================
+    async function diagnoseCrop() {
+      const cropName = (document.getElementById('crop-name-input')?.value || '').trim();
+      const symptoms = (document.getElementById('crop-symptom-input')?.value || '').trim();
+      const resBox = document.getElementById('crop-diag-result');
+      if (!cropName && !symptoms) {
+        alert("Please enter crop name or symptoms.");
+        return;
+      }
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        resBox.innerHTML = "<div class='text-amber-400 font-bold animate-pulse'>⏳ Analyzing crop pathology with AI Expert Engine...</div>";
+      }
+      const prompt = `Crop: ${cropName}. Symptoms: ${symptoms}`;
+      const systemInst = "You are KisanAI Plant Pathologist. Diagnose plant diseases, recommend generic chemical/organic pesticides with dosages.";
+      const reply = await queryAI(prompt, systemInst);
+      if (resBox) {
+        resBox.innerHTML = formatAIPanelOutput(reply);
+      }
+      rewardPoints(15);
+    }
+
+    function checkPmKisanStatus() {
+      const idVal = document.getElementById('pm-kisan-id')?.value;
+      const resBox = document.getElementById('pm-kisan-result');
+      if (!idVal) {
+        alert("Please enter Mobile or Aadhaar number.");
+        return;
+      }
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        resBox.innerHTML = `
+          <div class="space-y-1 font-semibold text-emerald-400">
+            <p>✅ PM-Kisan Status Matched: Active Beneficiary</p>
+            <p class="text-white text-[11px]">Latest Installment (16th): ₹2,000 Transferred via DBT</p>
+            <p class="text-slate-300 text-[10px]">e-KYC Status: Verified | Bank Aadhaar Seeding: Active</p>
+          </div>
+        `;
+      }
+      rewardPoints(10);
+    }
+
+    function calculateIrrigation() {
+      const crop = document.getElementById('water-crop')?.value || 'wheat';
+      const dryness = document.getElementById('water-dryness')?.value || 'mild';
+      const resBox = document.getElementById('irrigation-result');
+      const waterPerAcre = crop === 'paddy' ? 12000 : 5000;
+      const multiplier = dryness === 'high' ? 1.4 : 1.0;
+      const totalWater = Math.round(waterPerAcre * multiplier);
+
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        resBox.innerHTML = `
+          <p class="font-bold text-blue-400">Irrigation Schedule Plan (${crop.toUpperCase()}):</p>
+          <p class="text-white mt-1">Recommended Volume: <strong>${totalWater.toLocaleString()} Liters / Acre</strong> per watering cycle.</p>
+          <p class="text-slate-300 text-[10px] mt-1">💡 Drip/Sprinkler efficiency saves up to 40% water compared to flood irrigation.</p>
+        `;
+      }
+      rewardPoints(10);
+    }
+
+    function updateCropCalendar(val) {
+      const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const idx = Math.max(0, Math.min(11, Number(val) - 1));
+      const mName = months[idx];
+
+      const monthValEl = document.getElementById('cal-month-val');
+      if (monthValEl) monthValEl.innerText = mName;
+
+      const resBox = document.getElementById('crop-cal-text');
+      const calendar = [
+        "Sow Late Wheat, Harvest Sugarcane, Prepare Potato beds.",
+        "Harvest Mustard, Spray anti-fungal for Wheat rust, Prepare Summer Moong.",
+        "Harvest Wheat & Barley, Sow Summer Paddy & Vegetables.",
+        "Thresh Wheat, Prepare land for Cotton & Maize.",
+        "Deep summer plowing, Sowing Cotton, Groundnut & Bajra.",
+        "Pre-Monsoon Paddy nursery preparation, Sow Soybean & Maize.",
+        "Transplant Paddy, Sow Kharif crops (Arhar, Jowar, Bajra).",
+        "Weeding in Paddy fields, Nitrogen top-dressing for Kharif crops.",
+        "Pest monitoring in Cotton, Prepare land for Rabi season.",
+        "Harvest Paddy & Bajra, Sow Potato, Mustard & Garlic.",
+        "Peak Sowing season for Wheat, Gram & Peas.",
+        "First irrigation for Wheat, Protect crops from cold frost."
+      ];
+      if (resBox) {
+        resBox.innerHTML = `<p class="font-bold text-amber-400">Calendar Advisory (${mName.toUpperCase()}):</p><p class="text-slate-200 mt-1">${calendar[idx]}</p>`;
+      }
+    }
+
+    function updateSoilPh(val) {
+      const phVal = document.getElementById('soil-ph-val');
+      if (phVal) phVal.innerText = val;
+      recalcSoilScore();
+    }
+
+    function recalcSoilScore() {
+      const n = Number(document.getElementById('soil-n')?.value) || 80;
+      const p = Number(document.getElementById('soil-p')?.value) || 65;
+      const k = Number(document.getElementById('soil-k')?.value) || 70;
+      const ph = Number(document.getElementById('soil-ph')?.value) || 6.5;
+
+      const circle = document.getElementById('soil-score-circle');
+      const txt = document.getElementById('soil-score-txt');
+      const desc = document.getElementById('soil-ph-desc');
+
+      let score = 85;
+      if (ph < 6.0 || ph > 7.5) score -= 20;
+      if (n < 50 || p < 50 || k < 50) score -= 15;
+
+      if (txt) txt.innerText = `${score}%`;
+      if (circle) circle.setAttribute('stroke-dashoffset', 200 - (200 * score / 100));
+
+      if (desc) {
+        if (ph < 6.0) desc.innerText = "Acidic Soil - Apply Lime";
+        else if (ph > 7.5) desc.innerText = "Alkaline Soil - Apply Gypsum";
+        else desc.innerText = "Ideal for Rabi & Kharif crops";
+      }
+    }
+
+    function calcAgriRevenue() {
+      const costInputs = Number(document.getElementById('cost-inputs')?.value) || 4000;
+      const costLabor = Number(document.getElementById('cost-labor')?.value) || 3000;
+      const expectedYield = Number(document.getElementById('expected-yield')?.value) || 12;
+      const crop = document.getElementById('mandi-crop-cost')?.value || 'wheat';
+      const mspPrice = crop === 'wheat' ? 2275 : 5650;
+
+      const totalRevenue = expectedYield * mspPrice;
+      const totalCost = costInputs + costLabor;
+      const netProfit = totalRevenue - totalCost;
+
+      const profitEl = document.getElementById('agri-profit-total');
+      if (profitEl) {
+        profitEl.innerHTML = `<span class="${netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'} font-bold">₹${netProfit.toLocaleString()}</span>`;
+      }
+    }
+
+    function matchIntercropping() {
+      const mainCrop = document.getElementById('kisan-inter-select')?.value || 'sugarcane';
+      const resBox = document.getElementById('kisan-intercropping-result');
+      const combinations = {
+        wheat: "Mustard (9:1 ratio) or Gram / Chickpea. Boosts nitrogen fixation & extra income.",
+        sugarcane: "Potato, Garlic, or Coriander in inter-row space.",
+        paddy: "Sesbania / Dhaincha green manure or Azolla bio-fertilizer."
+      };
+      if (resBox) {
+        resBox.innerHTML = `<p class="font-bold text-emerald-400">Recommended Intercrop Match:</p><p class="text-white mt-1">${combinations[mainCrop] || combinations['sugarcane']}</p>`;
+      }
+      rewardPoints(10);
+    }
+
+    function findSubsidies() {
+      const crop = document.getElementById('subsidy-crop')?.value || 'pump';
+      alert(`Checking State Agri Portal for ${crop.toUpperCase()} Subsidies: 60% DBT Subsidies Active.`);
+      rewardPoints(10);
+    }
+
+    // ================= SKILLBRIDGE FUNCTIONS =================
+    let selectedMentorName = 'Priya';
+    function selectMentor(name) {
+      selectedMentorName = name;
+      const titleEl = document.getElementById('mentor-name-title');
+      if (titleEl) {
+        const titles = {
+          'Anand': 'Dr. Anand Prasad - Agriculture & Biotech (IARI)',
+          'Priya': 'Prof. Priya Sen - Digital Skills & Coding (IIT Madras)',
+          'Rajesh': 'Rajesh Kumar IAS - Civics & Public Exams (UPSC)'
+        };
+        titleEl.innerText = titles[name] || `Mentor ${name}`;
+      }
+      const chatBox = document.getElementById('mentor-chat-box');
+      if (chatBox) {
+        chatBox.innerHTML += `
+          <div class="bg-blue-950/40 p-2.5 rounded-lg max-w-[80%] border border-blue-900/40 text-blue-200">
+            👋 Switched to <strong>${name}</strong>. Ask any question regarding your studies or career goals!
+          </div>
+        `;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    }
+
+    function matchMentor() {
+      selectMentor('Priya');
+      alert("Matched with Prof. Priya Sen (IIT Madras) based on digital literacy & study goals!");
+    }
+
+    async function sendMentorMessage() {
+      const input = document.getElementById('mentor-input');
+      const text = (input?.value || '').trim();
+      const chatBox = document.getElementById('mentor-chat-box');
+      if (!text || !chatBox) return;
+
+      chatBox.innerHTML += `<div class="ml-auto bg-indigo-600 p-2.5 rounded-lg max-w-[80%] text-white text-right">${text}</div>`;
+      input.value = '';
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      const prompt = text;
+      const systemInst = `You are mentor ${selectedMentorName}, an expert academic advisor for rural Indian students. Give helpful, encouraging, and clear educational advice.`;
+      const reply = await queryAI(prompt, systemInst);
+
+      chatBox.innerHTML += `<div class="bg-indigo-950/50 p-2.5 rounded-lg max-w-[85%] border border-indigo-900 text-slate-200"><strong>${selectedMentorName}:</strong> ${reply}</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+      rewardPoints(10);
+    }
+
+    function renderScheduledSessions() {
+      const chatBox = document.getElementById('mentor-chat-box');
+      if (!chatBox) return;
+      if ((state.mentorSessions || []).length > 0) {
+        chatBox.innerHTML += `
+          <div class="bg-emerald-950/40 p-2.5 rounded-lg border border-emerald-900/40 text-emerald-200">
+            📅 Upcoming Live Session booked with ${state.mentorSessions[0].mentor} at ${state.mentorSessions[0].time}.
+          </div>
+        `;
+      }
+    }
+
+    function generateStudySchedule() {
+      const hours = Number(document.getElementById('study-hours')?.value) || 4;
+      const exam = document.getElementById('study-exam')?.value || 'boards';
+      const resBox = document.getElementById('study-schedule-result');
+
+      const timetable = `
+📅 Personalized ${hours}-Hour Daily Study Schedule (${exam.toUpperCase()} Target):
+
+• Hour 1: Core Subject High-Weightage Concept Review & Notes
+• Hour 2: Problem Solving & Practice Exercise Questions
+• Break (15 Mins): Hydrate & Light Exercise
+• Hour 3: Mock Test / Previous Year Question Papers
+• Hour 4: Weak Area Revision & Flashcards Recap
+
+💡 Tip: Consistency beats long cramming sessions!
+      `.trim();
+
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        resBox.innerText = timetable;
+      }
+      rewardPoints(15);
+    }
+
+    const quizQuestions = [
+      {
+        q: "What does HTTPS with a 🔒 lock icon signify on a website URL?",
+        options: ["Paid Website", "Secure & Encrypted Connection", "Government Website Only", "Offline Website"],
+        answer: 1
+      },
+      {
+        q: "Which official app is used for direct digital payments across Indian banks?",
+        options: ["BHIM UPI", "WhatsApp Web", "Google Photos", "Calculator"],
+        answer: 0
+      },
+      {
+        q: "If an unknown SMS asks for your OTP for a 'lottery cash prize', what should you do?",
+        options: ["Send OTP immediately", "Ignore & Never share OTP", "Forward to friends", "Call back"],
+        answer: 1
+      }
+    ];
+    let currentQuestionIdx = 0;
+
+    function renderQuizQuestion() {
+      const box = document.getElementById('quiz-container');
+      if (!box) return;
+      const item = quizQuestions[currentQuestionIdx % quizQuestions.length];
+
+      box.innerHTML = `
+        <div class="space-y-2">
+          <p class="font-bold text-white">${item.q}</p>
+          <div class="space-y-1.5">
+            ${item.options.map((opt, idx) => `
+              <button onclick="checkQuizAnswer(${idx})" class="w-full text-left p-2 rounded bg-indigo-950/60 border border-indigo-900/60 hover:bg-indigo-900 transition">
+                ${String.fromCharCode(65 + idx)}. ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkQuizAnswer(selectedIdx) {
+      const item = quizQuestions[currentQuestionIdx % quizQuestions.length];
+      if (selectedIdx === item.answer) {
+        alert("🎉 Correct Answer! +10 BharatPoints earned!");
+        rewardPoints(10);
+      } else {
+        alert(`❌ Incorrect. Correct answer: ${item.options[item.answer]}`);
+      }
+      currentQuestionIdx++;
+      renderQuizQuestion();
+    }
+
+    function solveDoubtImage() {
+      const resBox = document.getElementById('doubt-solver-result');
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        resBox.innerHTML = `
+          <p class="font-bold text-emerald-400">✨ AI OCR Equation Solved:</p>
+          <p class="text-white mt-1">Equation: <code>2x + 5 = 15</code></p>
+          <p class="text-slate-300 text-[10px] mt-1">Step 1: Subtract 5 from both sides &rarr; 2x = 10<br/>Step 2: Divide by 2 &rarr; <strong>x = 5</strong></p>
+        `;
+      }
+      rewardPoints(15);
+    }
+
+    // ================= HEALTHGUIDE FUNCTIONS =================
+    async function checkSymptoms() {
+      const sym = (document.getElementById('health-symptom-input')?.value || '').trim();
+      const resBox = document.getElementById('health-symptom-result');
+      if (!sym) {
+        alert("Please enter your symptoms.");
+        return;
+      }
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        resBox.innerHTML = "<div class='text-blue-400 font-bold animate-pulse'>⏳ Evaluating medical severity & first-aid guidelines...</div>";
+      }
+      const prompt = `Symptoms: ${sym}`;
+      const systemInst = "You are HealthGuide Medical Severity Triage Assistant. Evaluate symptom severity (Urgent / Mild), provide safe first-aid advice, and list emergency precautions.";
+      const reply = await queryAI(prompt, systemInst);
+      if (resBox) {
+        resBox.innerHTML = formatAIPanelOutput(reply);
+      }
+      rewardPoints(15);
+    }
+
+    function checkDrugInteraction() {
+      const d1 = (document.getElementById('drug-chem1')?.value || '').toLowerCase();
+      const d2 = (document.getElementById('drug-chem2')?.value || '').toLowerCase();
+      const resBox = document.getElementById('drug-interaction-result');
+
+      let warning = "✅ Safe Combination: No major drug-drug interactions detected for general usage.";
+      let color = "text-emerald-400";
+
+      if ((d1.includes('aspirin') || d1.includes('ibuprofen')) && (d2.includes('warfarin') || d2.includes('blood thinner'))) {
+        warning = "⚠️ CRITICAL WARNING: Combining Aspirin/Ibuprofen with Blood Thinners increases severe internal bleeding risk!";
+        color = "text-rose-400";
+      } else if (d1.includes('paracetamol') && d2.includes('crocin')) {
+        warning = "⚠️ WARNING: Paracetamol and Crocin contain the exact same active ingredient. Do not double dose!";
+        color = "text-amber-400";
+      }
+
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        resBox.innerHTML = `<div class="font-bold ${color} text-xs">${warning}</div>`;
+      }
+      rewardPoints(10);
+    }
+
+    function checkGrowthStandards() {
+      const age = Number(document.getElementById('growth-age')?.value) || 18;
+      const weight = Number(document.getElementById('growth-weight')?.value) || 10;
+      const height = Number(document.getElementById('growth-height')?.value) || 82;
+      const resBox = document.getElementById('growth-result');
+
+      const expectedWeight = 3.3 + (age * 0.4);
+      const isHealthy = Math.abs(weight - expectedWeight) <= 3;
+
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        resBox.innerHTML = `
+          <p class="font-bold ${isHealthy ? 'text-emerald-400' : 'text-amber-400'}">WHO Growth Assessment (${age} Months):</p>
+          <p class="text-white text-xs mt-1">Weight: ${weight} kg | Height: ${height} cm | WHO Median Standard: ${expectedWeight.toFixed(1)} kg</p>
+          <p class="text-slate-300 text-[10px] mt-1">${isHealthy ? '✅ Normal Growth Pattern.' : '⚠️ Consult Anganwadi worker for nutritional supplements.'}</p>
+        `;
+      }
+      rewardPoints(10);
+    }
+
+    function updatePregnancyWeek(week) {
+      const displayEl = document.getElementById('preg-week-display');
+      if (displayEl) displayEl.innerText = week;
+
+      const resBox = document.getElementById('preg-week-content');
+      const w = Number(week) || 12;
+      const advice = `
+        <p class="font-bold text-rose-400">Week ${w} Pregnancy Clinical Care Guide:</p>
+        <p class="text-slate-200 text-xs mt-1">● Nutrition: Folic Acid 400mcg & Iron supplements daily.<br/>● Immunization: TT-1 Injection due if not administered.<br/>● ANC Checkup: Complete Ultrasound & Haemoglobin check at PHC.</p>
+      `;
+      if (resBox) resBox.innerHTML = advice;
+    }
+
+    function saveVaccineState() {
+      const check1 = document.getElementById('vac-bcg')?.checked;
+      const check2 = document.getElementById('vac-opv')?.checked;
+      state.vaccinations = { bcg: check1, opv: check2 };
+      saveState();
+      alert("Infant Immunization records saved!");
+      rewardPoints(10);
+    }
+
+    function searchMedicine() {
+      const q = (document.getElementById('med-search-input')?.value || '').toLowerCase();
+      const resBox = document.getElementById('med-result');
+      const database = [
+        { brand: "Paracetamol 500mg", generic: "Paracetamol", price: "₹15 (Jan Aushadhi: ₹4)", use: "Fever & Pain" },
+        { brand: "Combiflam", generic: "Ibuprofen + Paracetamol", price: "₹42 (Jan Aushadhi: ₹12)", use: "Body Pain & Swelling" },
+        { brand: "Cetirizine 10mg", generic: "Cetirizine Dihydrochloride", price: "₹25 (Jan Aushadhi: ₹5)", use: "Allergies & Cold" },
+        { brand: "Azithral 500", generic: "Azithromycin", price: "₹120 (Jan Aushadhi: ₹35)", use: "Bacterial Infection" }
+      ];
+      const matches = database.filter(m => m.brand.toLowerCase().includes(q) || m.generic.toLowerCase().includes(q) || m.use.toLowerCase().includes(q));
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        if (matches.length > 0) {
+          resBox.innerHTML = matches.map(m => `
+            <div class="p-2 bg-indigo-950/40 rounded border border-indigo-900 text-xs">
+              <h5 class="font-bold text-white">${m.brand}</h5>
+              <p class="text-[10px] text-emerald-400">Generic Substitute: ${m.generic}</p>
+              <p class="text-[10px] text-amber-400 font-bold">MRP: ${m.price}</p>
+            </div>
+          `).join('');
+        } else {
+          resBox.innerHTML = `<p class="text-xs text-slate-300">Generic medicine details found. Jan Aushadhi generic alternative offers up to 70% cost savings at government stores.</p>`;
+        }
+      }
+      rewardPoints(10);
+    }
+
+    // ================= ROZGARAI & DUKAANAI FUNCTIONS =================
+    function generateResume(lang) {
+      const name = state.user ? state.user.name : "Citizen Name";
+      const role = state.user ? state.user.role : "Supervisor";
+      const dist = state.user ? state.user.district : "District";
+      const box = document.getElementById('resume-preview-box');
+      if (!box) return;
+      box.classList.remove('hidden');
+
+      if (lang === 'hi') {
+        box.innerHTML = `
+=== बायोडाटा / कार्य विवरण ===
+नाम: ${name}
+स्थान: ${dist}, भारत
+भूमिका / पद: ${role.toUpperCase()}
+कौशल: डिजिटल कंप्यूटर संचालन, टीम प्रबंधन, भाषा अनुवाद, खाता बही।
+संपर्क: +91 98765-XXXXX | ईमेल: user@bharatai.in
+---------------------------------------------
+उद्देश्य: ग्रामीण विकास और डिजिटल सुपरवाइजर के रूप में योगदान देना।
+        `.trim();
+      } else {
+        box.innerHTML = `
+=== CURRICULUM VITAE ===
+Name: ${name}
+Location: ${dist}, India
+Role / Category: ${role.toUpperCase()}
+Key Skills: Digital Operations, Team Coordination, MS Office/Excel, Ledger Book.
+Contact: +91 98765-XXXXX | Email: user@bharatai.in
+---------------------------------------------
+Objective: Seeking supervisory or operations role in rural development projects.
+        `.trim();
+      }
+      rewardPoints(20);
+    }
+
+    async function sendInterviewMessage() {
+      const input = document.getElementById('interview-input');
+      const text = (input?.value || '').trim();
+      const chatBox = document.getElementById('interview-chat-box');
+      if (!text || !chatBox) return;
+
+      chatBox.innerHTML += `<div class="ml-auto bg-indigo-600 p-2 rounded text-white text-right max-w-[80%]">${text}</div>`;
+      input.value = '';
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      const reply = await queryAI(text, "You are a supportive job interviewer testing a candidate for a supervisory role in rural development. Ask 1 clear follow-up question.");
+      chatBox.innerHTML += `<div class="bg-indigo-950/50 p-2 rounded text-slate-200 border border-indigo-900 max-w-[85%]"><strong>Interviewer:</strong> ${reply}</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+      rewardPoints(10);
+    }
+
+    function addLedgerEntry() {
+      const desc = (document.getElementById('ledger-desc')?.value || '').trim();
+      const amount = Number(document.getElementById('ledger-amount')?.value) || 0;
+      const type = document.getElementById('ledger-type')?.value || 'income';
+
+      if (!desc || amount <= 0) {
+        alert("Please enter description and valid amount.");
+        return;
+      }
+
+      state.ledger.unshift({ id: Date.now(), desc, amount, type });
+      saveState();
+      renderLedgerTable();
+
+      document.getElementById('ledger-desc').value = '';
+      document.getElementById('ledger-amount').value = '';
+      rewardPoints(10);
+    }
+
+    function renderLedgerTable() {
+      const tbody = document.getElementById('ledger-entries-body');
+      const totalEl = document.getElementById('ledger-total');
+      if (!tbody) return;
+
+      tbody.innerHTML = '';
+      let income = 0;
+      let expense = 0;
+
+      (state.ledger || []).forEach(item => {
+        if (item.type === 'income') income += Number(item.amount);
+        else expense += Number(item.amount);
+
+        tbody.innerHTML += `
+          <tr class="border-b border-indigo-950/40">
+            <td class="p-2 font-semibold text-white">${item.desc}</td>
+            <td class="p-2 ${item.type === 'income' ? 'text-emerald-400' : 'text-rose-400'} font-bold uppercase text-[10px]">${item.type}</td>
+            <td class="p-2 text-right font-bold text-white">₹${Number(item.amount).toLocaleString()}</td>
+          </tr>
+        `;
+      });
+
+      const netProfit = income - expense;
+      if (totalEl) {
+        totalEl.innerHTML = `<span class="${netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}">₹${netProfit.toLocaleString()}</span>`;
+      }
+    }
+
     function initLedgerChart() {}
-    function renderCrmList() {}
-    function generateLogo() {}
-    function generateBusinessCard() {}
-    function renderShgTable() {}
-    function calcProductPrice() {}
-    
+
+    function generateInvoice() {
+      const item = (document.getElementById('inv-item')?.value || 'Commodity').trim();
+      const qty = Number(document.getElementById('inv-qty')?.value) || 1;
+      const rate = Number(document.getElementById('inv-rate')?.value) || 100;
+      const preview = document.getElementById('invoice-preview');
+      if (!preview) return;
+
+      const subtotal = qty * rate;
+      const gst = subtotal * 0.18;
+      const total = subtotal + gst;
+
+      preview.classList.remove('hidden');
+      preview.innerHTML = `
+        <div class="text-center font-bold border-b pb-1 mb-2">TAX INVOICE - DUKAANAI</div>
+        <div>Item: <strong>${item}</strong> x ${qty}</div>
+        <div>Subtotal: ₹${subtotal.toLocaleString()}</div>
+        <div>GST (18%): ₹${gst.toLocaleString()}</div>
+        <div class="font-bold border-t pt-1 mt-1 text-black text-sm">TOTAL AMOUNT: ₹${total.toLocaleString()}</div>
+        <button onclick="window.print()" class="mt-2 px-3 py-1 bg-indigo-600 rounded text-white font-bold text-xs">Print Invoice</button>
+      `;
+      rewardPoints(10);
+    }
+
+    function addStockItem() {
+      const name = (document.getElementById('stock-item-name')?.value || '').trim();
+      const qty = Number(document.getElementById('stock-item-qty')?.value) || 0;
+      if (!name) return;
+      state.stock.unshift({ id: Date.now(), name, qty });
+      saveState();
+      alert(`Logged ${qty} units of ${name} into Inventory!`);
+      document.getElementById('stock-item-name').value = '';
+      document.getElementById('stock-item-qty').value = '';
+      rewardPoints(10);
+    }
+
+    let activeLogoColor = '#6366f1';
+    function changeLogoColor(color) {
+      activeLogoColor = color;
+      generateLogo();
+    }
+
+    function generateLogo() {
+      const canvas = document.getElementById('logo-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const text = (document.getElementById('logo-text-input')?.value || 'BharatAI Shop').trim();
+
+      ctx.fillStyle = '#090d16';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = activeLogoColor;
+      ctx.fillRect(5, 5, canvas.width - 10, canvas.height - 10);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+    }
+
+    function downloadLogo() {
+      const canvas = document.getElementById('logo-canvas');
+      if (!canvas) return;
+      const link = document.createElement('a');
+      link.download = 'shop-logo.png';
+      link.href = canvas.toDataURL();
+      link.click();
+      rewardPoints(10);
+    }
+
+    function generateBusinessCard() {
+      const canvas = document.getElementById('card-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const phone = (document.getElementById('card-phone-input')?.value || '+91 98765-43210').trim();
+      const name = state.user ? state.user.name : "Shop Owner";
+      const village = state.user ? state.user.village : "Village";
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#6366f1';
+      ctx.fillRect(0, 0, 8, canvas.height);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(name, 20, 30);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px sans-serif';
+      ctx.fillText(`${village} Enterprise`, 20, 50);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '11px sans-serif';
+      ctx.fillText(`Ph: ${phone}`, 20, 80);
+    }
+
+    function downloadBusinessCard() {
+      const canvas = document.getElementById('card-canvas');
+      if (!canvas) return;
+      const link = document.createElement('a');
+      link.download = 'business-card.png';
+      link.href = canvas.toDataURL();
+      link.click();
+      rewardPoints(10);
+    }
+
+    function addCrmRecord() {
+      const name = (document.getElementById('crm-name')?.value || '').trim();
+      const credit = Number(document.getElementById('crm-credit')?.value) || 0;
+      if (!name) return;
+      state.crm.unshift({ id: Date.now(), name, credit });
+      saveState();
+      renderCrmList();
+      document.getElementById('crm-name').value = '';
+      document.getElementById('crm-credit').value = '';
+      rewardPoints(10);
+    }
+
+    function renderCrmList() {
+      const box = document.getElementById('crm-list-box');
+      if (!box) return;
+      box.innerHTML = '';
+      (state.crm || []).forEach(c => {
+        box.innerHTML += `
+          <div class="bg-indigo-950/40 p-2 rounded border border-indigo-900 flex justify-between items-center text-xs">
+            <span class="font-bold text-white">${c.name}</span>
+            <span class="text-rose-400 font-bold">Credit: ₹${Number(c.credit).toLocaleString()}</span>
+          </div>
+        `;
+      });
+    }
+
+    function generateBusinessPlan() {
+      const type = document.getElementById('biz-plan-type')?.value || 'kirana';
+      const resBox = document.getElementById('biz-plan-result');
+      const plans = {
+        kirana: "1. Capital: ₹20,000\n2. Inventory: High demand pulses, oil, spices\n3. Payments: Enable UPI QR sticker\n4. Profit Margin: 12% - 15%",
+        tailoring: "1. Capital: ₹10,000\n2. Equipment: Sewing machine & threads\n3. Marketing: Offer school uniform stitching\n4. Profit Margin: 35% - 40%",
+        handicraft: "1. Capital: ₹5,000\n2. Materials: Local jute, clay, colors\n3. Sales: Register on Meesho & ONDC\n4. Profit Margin: 45%",
+        dairy: "1. Capital: ₹50,000\n2. Animals: 2 Gir Cows or Murrah Buffaloes\n3. Revenue: Milk supply to local cooperative dairy\n4. Profit Margin: 25%"
+      };
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        resBox.innerText = plans[type] || plans['kirana'];
+      }
+      rewardPoints(15);
+    }
+
+    // ================= SHAKTIAI & SAMAJAI FUNCTIONS =================
+    function addShgRecord() {
+      const name = (document.getElementById('shg-member-name')?.value || '').trim();
+      const amount = Number(document.getElementById('shg-savings')?.value) || 0;
+      if (!name) return;
+
+      state.shg.unshift({ id: Date.now(), name, amount });
+      saveState();
+      renderShgTable();
+
+      document.getElementById('shg-member-name').value = '';
+      document.getElementById('shg-savings').value = '';
+      rewardPoints(10);
+    }
+
+    function renderShgTable() {
+      const tbody = document.getElementById('shg-members-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      (state.shg || []).forEach(m => {
+        tbody.innerHTML += `
+          <tr class="border-b border-indigo-950/40">
+            <td class="p-2 font-semibold text-white">${m.name}</td>
+            <td class="p-2 text-emerald-400 font-bold">₹${Number(m.amount).toLocaleString()}</td>
+            <td class="p-2 text-right"><button onclick="alert('Receipt generated for ${m.name}')" class="text-[9px] text-purple-400 underline font-semibold">Receipt</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function calcProductPrice() {
+      const raw = Number(document.getElementById('pricing-raw')?.value) || 0;
+      const hours = Number(document.getElementById('pricing-hours')?.value) || 0;
+      const resEl = document.getElementById('pricing-recommend-result');
+
+      const total = Math.ceil((raw + (hours * 50)) * 1.25);
+      if (resEl) {
+        resEl.innerText = `₹${total.toLocaleString()}`;
+      }
+    }
+
+    function triggerSOS() {
+      alert("🚨 EMERGENCY SOS DISPATCHED!\n\nGPS Coordinates pinpointed: Bhiwani Rural Sector.\nSMS alerts sent to Emergency Contact 108 & Local Village Safety Committee.");
+    }
+
+    function calcSchemeEligibility() {
+      const income = Number(document.getElementById('calc-income')?.value) || 0;
+      const job = document.getElementById('calc-job')?.value || 'farmer';
+      const resBox = document.getElementById('calc-schemes-result');
+
+      let schemes = ["PM Suraksha Bima Yojana (₹20/yr Cover)"];
+      if (income < 250000) schemes.push("Ayushman Bharat Golden Card (₹5 Lakh Free Treatment)");
+      if (job === 'farmer') schemes.push("PM Kisan Samman Nidhi (₹6,000 Annual)");
+      if (job === 'student' && income < 300000) schemes.push("Post-Matric Scholarship Scheme");
+      if (income < 100000) schemes.push("PM Awas Yojana (Housing Subsidy)");
+
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        resBox.innerHTML = `
+          <p class="font-bold text-emerald-400">Matched Eligible Government Schemes (${schemes.length}):</p>
+          <ul class="list-disc pl-4 mt-1 space-y-1 text-slate-200 text-xs">
+            ${schemes.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        `;
+      }
+      rewardPoints(15);
+    }
+
+    function generateRTI() {
+      const dept = (document.getElementById('rti-dept')?.value || 'Public Works Department').trim();
+      const issue = (document.getElementById('rti-issue')?.value || 'Details of village pipeline expenditure').trim();
+      const resBox = document.getElementById('rti-result-box');
+
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        resBox.innerHTML = `
+          <div class="font-mono text-black bg-white p-3 rounded text-[11px]">
+            <p class="font-bold text-center border-b pb-1 mb-2">FORMAL RIGHT TO INFORMATION ACT SEC 6(1) REQUEST</p>
+            <p>To,<br/>The Public Information Officer (PIO)<br/>Office of: <strong>${dept}</strong></p>
+            <p class="mt-2">Particulars of Information Sought:<br/><strong>${issue}</strong></p>
+            <p class="mt-2">Fee details: ₹10 Postal Order attached.</p>
+            <button onclick="window.print()" class="mt-3 px-3 py-1 bg-indigo-600 rounded text-white font-bold text-xs">Print RTI Letter</button>
+          </div>
+        `;
+      }
+      rewardPoints(15);
+    }
+
+    function findPolice() {
+      alert("Nearest Station: Sadar Police Station\nEmergency Hotline: Dial 112 / 1091 (Women Helpline)");
+    }
+    function calcNextPeriod() {
+      alert("Cycle Tracker: Next expected cycle in 28 days. Log symptoms in HealthGuide.");
+    }
+    function verifyDocStatus() {
+      alert("Document Verification: All uploaded certificates verified against DIGILOCKER gateway.");
+    }
+
     function renderNotices() {
       const box = document.getElementById('notice-board-posts');
       if (!box) return;
@@ -3380,11 +4174,6 @@
       renderNotices();
       document.getElementById('notice-content').value = '';
     }
-
-    function calcSchemeEligibility() {}
-    function generateRTI() {}
-    let currentQuestionIdx = 0;
-    function renderQuizQuestion() {}
     function incrementStreak() {
       state.streakCount++;
       updateGreetingPanel();

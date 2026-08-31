@@ -1,4 +1,4 @@
-const fetch = require('node-fetch');
+// Native fetch is available in Node 18+ environment
 
 function parseLocalExpertSystem(prompt, systemInstruction) {
   const p = prompt.toLowerCase();
